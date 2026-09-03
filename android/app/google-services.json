@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "652597838554",
+    "project_id": "tiketi-54a63",
+    "storage_bucket": "tiketi-54a63.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:652597838554:android:698e64b8ff3df1f9e01be3",
+        "android_client_info": {
+          "package_name": "com.zambezidigital.tiketi_plan_book_track"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPxnyIYQ2MhjqNrjEgp1GqLhkDQg8RyvI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:652597838554:android:71586708874abd3be01be3",
+        "android_client_info": {
+          "package_name": "com.zambezidigital.tiketi_plan_book_track_driver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPxnyIYQ2MhjqNrjEgp1GqLhkDQg8RyvI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
