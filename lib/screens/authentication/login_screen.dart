@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:tiketi_plan_book_track_driver/authentication/register_screen.dart';
+import 'package:tiketi_plan_book_track_driver/screens/authentication/register_screen.dart';
 import 'package:tiketi_plan_book_track_driver/services/authentication_service.dart';
 
 class LoginScreen extends StatefulWidget {
