@@ -7,10 +7,12 @@ class FirestoreService {
     required String uid,
   }) async {
     //UID is the user specific id
-    CollectionReference users = FirebaseFirestore.instance.collection('users');
+    CollectionReference drivers = FirebaseFirestore.instance.collection(
+      'drivers',
+    );
 
     try {
-      await users.doc(uid).set(detail);
+      await drivers.doc(uid).set(detail);
       print('added to database');
     } catch (e) {
       print('Error uploading user details$e');

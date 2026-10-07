@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:flutter/services.dart';
+import 'package:tiketi_plan_book_track_driver/services/ticket_validatioin_service.dart';
 
 class Scanner extends StatefulWidget {
   const Scanner({super.key});
@@ -35,6 +36,7 @@ class _ScannerState extends State<Scanner> {
                   if (qrCodeData != null) {
                     HapticFeedback.vibrate();
                     _mobileScannerController.pause();
+                    TicketValidatioinService.validateTicketUponScan(qrCodeData);
                     print('Data in code: $qrCodeData');
                   } else {
                     print('No data');
@@ -74,5 +76,22 @@ class _ScannerState extends State<Scanner> {
         ],
       ),
     );
+  }
+}
+
+void _showLocationBottomSheet(BuildContext context, String qrCodeData) {
+  showModalBottomSheet(
+    context: context,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+    ),
+    builder: (context) => PassengerDetailsSheet(),
+  );
+}
+
+class PassengerDetailsSheet extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container();
   }
 }

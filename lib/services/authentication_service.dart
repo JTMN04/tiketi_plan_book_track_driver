@@ -16,10 +16,10 @@ class AuthenticationService {
       );
     } on FirebaseAuthException catch (e) {
       String message = 'An error occurred';
-      if (e.code == 'user-not-found') {
-        message = 'No user found for that email.';
+      if (e.code == 'driver-not-found') {
+        message = 'No driver found for that email.';
       } else if (e.code == 'wrong-password') {
-        message = 'Wrong password provided for that user.';
+        message = 'Wrong password provided for that driver.';
       } else if (e.code == 'invalid-email') {
         message = 'The email address is not valid.';
       }
@@ -44,25 +44,26 @@ class AuthenticationService {
     required String fullNameControllerText,
   }) async {
     try {
-      //Register the user
+      //Register the driver
       await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: emailControllerText,
         password: passwordControllerText,
       );
-      User? user = FirebaseAuth.instance.currentUser;
-      print(user);
-      if (user != null) {
-        print('firing add user');
+      User? driver = FirebaseAuth.instance.currentUser;
+      print(driver);
+      if (driver != null) {
+        print('firing add driver');
         FirestoreService.addUserDetails(
           detail: {
-            'userName': fullNameControllerText,
+            'driverId': driver.uid,
+            'driverName': fullNameControllerText,
             'email': emailControllerText,
             'phoneNumber': phoneNumberControllerText.trim(),
           },
-          uid: user.uid,
+          uid: driver.uid,
         );
 
-        await user.updateDisplayName(fullNameControllerText);
+        await driver.updateDisplayName(fullNameControllerText);
       }
     } on FirebaseAuthException catch (e) {
       String message = 'An error occurred';

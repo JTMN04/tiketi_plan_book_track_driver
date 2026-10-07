@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tiketi_plan_book_track_driver/screens/navigation/profile/profile_screen.dart';
 import 'package:tiketi_plan_book_track_driver/screens/navigation/scanner/scanner.dart';
 import 'package:tiketi_plan_book_track_driver/screens/navigation/schedule/schedule.dart';
 
@@ -50,6 +51,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
         const Schedule(), //Home page//
         Container(),
         const Scanner(),
+        const ProfileScreen(),
       ][currentPageIndex],
     );
   }
