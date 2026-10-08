@@ -155,22 +155,21 @@ class _TripDetailsState extends State<TripDetailsScreen> {
                     borderRadius: BorderRadius.circular(16),
                   ),
                 ),
-                child: Center(
-                  child: Row(
-                    spacing: 8,
-                    children: [
-                      Icon(Icons.qr_code_scanner),
-                      Text(
-                        'Scanner',
-                        style: GoogleFonts.plusJakartaSans(
-                          textStyle: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: 8,
+                  children: [
+                    Icon(Icons.qr_code_scanner),
+                    Text(
+                      'Scanner',
+                      style: GoogleFonts.plusJakartaSans(
+                        textStyle: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

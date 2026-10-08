@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class TicketValidatioinService {
   static Future<void> validateTicketUponScan(String ticketId) async {
+    print('updated in database');
     QuerySnapshot<Map<String, dynamic>> snapshot = await FirebaseFirestore
         .instance
         .collection('tickets')

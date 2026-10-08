@@ -1,7 +1,11 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:flutter/services.dart';
-import 'package:tiketi_plan_book_track_driver/services/ticket_validatioin_service.dart';
+import 'package:tiketi_plan_book_track_driver/components/passenger_details_sheet_builder.dart';
+import 'package:tiketi_plan_book_track_driver/models/ticket_model.dart';
+import 'package:tiketi_plan_book_track_driver/models/trip_details_model.dart';
+import 'package:tiketi_plan_book_track_driver/models/trip_ticket_details_model.dart';
 
 class Scanner extends StatefulWidget {
   const Scanner({super.key});
@@ -14,6 +18,46 @@ class _ScannerState extends State<Scanner> {
   final MobileScannerController _mobileScannerController =
       MobileScannerController(detectionSpeed: DetectionSpeed.noDuplicates);
 
+  Future<TripTicketDetailsModel?> _fetchTicketAndTrip(String qrCodeData) async {
+    TicketModel ticketDetails;
+    TripDetailsModel? tripDetails;
+
+    QuerySnapshot<Map<String, dynamic>> snapshot = await FirebaseFirestore
+        .instance
+        .collection('tickets')
+        .where('ticketId', isEqualTo: qrCodeData)
+        .get();
+
+    if (snapshot.docs.isNotEmpty) {
+      var data = snapshot.docs.first.data();
+      final tripId = data['tripId'] ?? 'N/A';
+      tripDetails = await _fetchTrip(tripId);
+      ticketDetails = TicketModel.fromJson(snapshot.docs.first);
+      return TripTicketDetailsModel(
+        ticketDetails: ticketDetails,
+        tripDetails: tripDetails,
+      );
+    }
+    return null;
+  }
+
+  Future<TripDetailsModel?> _fetchTrip(String tripId) async {
+    TripDetailsModel tripDetails;
+
+    QuerySnapshot<Map<String, dynamic>> snapshot = await FirebaseFirestore
+        .instance
+        .collection('trips')
+        .where('tripId', isEqualTo: tripId)
+        .get();
+
+    if (snapshot.docs.isNotEmpty) {
+      tripDetails = TripDetailsModel.fromJson(snapshot.docs.first);
+      return tripDetails;
+    }
+
+    return null;
+  }
+
   @override
   void dispose() {
     _mobileScannerController.dispose();
@@ -22,6 +66,10 @@ class _ScannerState extends State<Scanner> {
 
   @override
   Widget build(BuildContext context) {
+    void stopScanner() async {
+      await _mobileScannerController.pause();
+    }
+
     return Scaffold(
       backgroundColor: const Color(0xFFf8f9fa),
       body: Stack(
@@ -35,8 +83,13 @@ class _ScannerState extends State<Scanner> {
                   final String? qrCodeData = barcode.rawValue;
                   if (qrCodeData != null) {
                     HapticFeedback.vibrate();
-                    _mobileScannerController.pause();
-                    TicketValidatioinService.validateTicketUponScan(qrCodeData);
+                    stopScanner();
+                    final tripTicketFuture = _fetchTicketAndTrip(qrCodeData);
+                    _showLocationBottomSheet(
+                      context,
+                      tripTicketFuture,
+                      qrCodeData,
+                    );
                     print('Data in code: $qrCodeData');
                   } else {
                     print('No data');
@@ -73,25 +126,42 @@ class _ScannerState extends State<Scanner> {
               ),
             ),
           ),
+          Positioned(
+            top: 1,
+            left: 1,
+            right: 1,
+            child: Container(
+              margin: EdgeInsets.all(55),
+              child: IconButton(
+                onPressed: () async {
+                  await _mobileScannerController.start();
+                },
+                icon: Icon(Icons.replay, color: Colors.white, size: 24),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-void _showLocationBottomSheet(BuildContext context, String qrCodeData) {
+void _showLocationBottomSheet(
+  BuildContext context,
+  Future<TripTicketDetailsModel?> tripTicketFuture,
+  String qrCodeData,
+) {
   showModalBottomSheet(
     context: context,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
     ),
-    builder: (context) => PassengerDetailsSheet(),
+    builder: (context) => Container(
+      decoration: BoxDecoration(color: Colors.white),
+      child: PassengerDetailsSheetBuilder(
+        tripTicketFuture: tripTicketFuture,
+        qrCodeData: qrCodeData,
+      ),
+    ),
   );
-}
-
-class PassengerDetailsSheet extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container();
-  }
 }

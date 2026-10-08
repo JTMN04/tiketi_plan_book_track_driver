@@ -211,7 +211,6 @@ class _PassengerListScreenState extends State<PassengerListScreen> {
                                 Container(
                                   width: 25,
                                   height: 25,
-                                  padding: EdgeInsets.all(5),
                                   decoration: BoxDecoration(
                                     color: Colors.green,
                                     shape: BoxShape.circle,
